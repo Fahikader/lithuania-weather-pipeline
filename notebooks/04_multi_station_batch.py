@@ -19,4 +19,3 @@ for code in station_codes:
 all_data = pd.concat(frames, ignore_index=True)
 print(all_data.groupby("station_code").size())
 print("Total rows:", len(all_data))
-print()
