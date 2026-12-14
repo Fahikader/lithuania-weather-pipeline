@@ -1,11 +1,11 @@
 import sqlite3
-
+import os
 import pandas as pd
 import requests
 
 BASE = "https://api.meteo.lt/v1"
 STATIONS = ["vilniaus-ams", "kauno-ams", "klaipedos-ams", "siauliu-ams", "utenos-ams"]
-DB_PATH = "weather.db"
+DB_PATH = os.getenv("DB_PATH", "weather.db")
 
 COLUMNS = {
     "station_code": "station_code",
@@ -103,6 +103,7 @@ def load(df, db_path=DB_PATH):
     names = list(out.columns)
     sql = (f"INSERT OR REPLACE INTO observations ({', '.join(names)}) "
            f"VALUES ({', '.join('?' * len(names))})")
+    os.makedirs(os.path.dirname(db_path) or ".", exist_ok=True)
     conn = sqlite3.connect(db_path)
     try:
         with conn:

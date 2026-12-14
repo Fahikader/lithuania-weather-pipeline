@@ -1,0 +1,10 @@
+
+services:
+  weather-pipeline:
+    build: .
+    container_name: lithuania-weather-pipeline
+    volumes:
+      - weather-data:/data
+
+volumes:
+  weather-data:
